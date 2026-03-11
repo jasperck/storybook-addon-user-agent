@@ -1,31 +1,42 @@
 # storybook-addon-user-agent
-This addon for storybook will allow you to view your component rendering with different user-agent.
+
+This addon for Storybook provides a user-agent switcher panel, allowing you to preview how your components render under different browser user-agent strings.
 
 ![ua-switcher-screenshot](doc/ua-switcher-screenshot.png)
 
+## Requirements
+
+- Storybook 10+
+- React 18+
+
 ## Getting Started
-First, install the addon
-```
-yarn add -D storybook-addon-user-agent
-```
 
-Register the addon
-```js
-// addons.js
-import 'storybook-addon-user-agent/dist/register';
+Install the addon:
+
+```bash
+npm install -D storybook-addon-user-agent
 ```
 
-Done!
+Add the addon to your Storybook configuration:
 
-## Work with **bowser**
-Sometimes we use [**bowser**](https://github.com/lancedikson/bowser) in our project for browser detection which depends on user-agent identification. Since we want **bowser** re-parse current user-agent right after we select new user-agent (which might not be workable in current major version v1.x of bowser, and looks like it will come with v2. I'm not sure for it, please update me if I'm missing something here 🙏).  
-In this case, you can use the bowser module we provided here. In fact, it just a module extended the origin **bowser** with detecting whether you are working in `storybook` or not, if so, it'll parse **user-agent** every execution, if not, then it will just work as usual.
-```js
-// change
-import bowser from 'bowser';
-// to
-import bowser from 'storybook-addon-user-agent/bowser';
-
-// usage is same as usual
-// bowser.mobile, ...
+```ts
+// .storybook/main.ts
+export default {
+  addons: ["storybook-addon-user-agent"],
+};
 ```
+
+Done! A "User-Agent Switcher" panel will appear in the Storybook addons panel.
+
+## Supported User-Agents
+
+The addon includes a predefined list of user-agents:
+
+- Chrome (Mac, Windows, Android Mobile, Android Tablet, iPhone)
+- Safari (Mac, iPhone, iPad)
+- Firefox (Mac, Windows, Android)
+- Edge (Windows)
+
+## How It Works
+
+When you select a user-agent from the panel dropdown, the addon injects a script into the Storybook preview iframe that overrides `navigator.userAgent`. The story is then re-rendered with the new user-agent value, allowing browser-detection logic in your components to respond accordingly.

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { addons, types } from "storybook/manager-api";
-import { AddonPanel } from "storybook/components";
-import { FORCE_RE_RENDER } from "storybook/core-events";
+import { AddonPanel } from "storybook/internal/components";
+import { FORCE_RE_RENDER } from "storybook/internal/core-events";
 import {
   ADDON_ID,
   ADDON_NAME,
